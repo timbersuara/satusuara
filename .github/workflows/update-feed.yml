@@ -75,7 +75,7 @@ jobs:
         run: |
           node -e '
             const fs = require("node:fs");
-            for (const file of ["feed/latest.json", "meta/version.json"]) {
+            for (const file of ["feed/sources.json", "feed/latest.json", "meta/version.json"]) {
               if (!fs.existsSync(file)) continue;
               const parsed = JSON.parse(fs.readFileSync(file, "utf8"));
               if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
@@ -83,6 +83,9 @@ jobs:
               }
               if (file === "feed/latest.json" && !Array.isArray(parsed.items)) {
                 throw new Error(`${file} harus memiliki array items`);
+              }
+              if (file === "feed/sources.json" && !Array.isArray(parsed.sources)) {
+                throw new Error(`${file} harus memiliki array sources`);
               }
               console.log(`Validasi OK: ${file}`);
             }
