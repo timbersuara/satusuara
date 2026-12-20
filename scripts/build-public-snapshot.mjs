@@ -19,6 +19,24 @@ const REFRESH_SCOPE = (process.env.REFRESH_SCOPE || 'all').trim().toLowerCase();
 const MAX_FEED_ITEMS = 150;
 const FETCH_TIMEOUT_MS = 12_000;
 
+// Fallback URL RSS publik (hanya domain publik, tanpa secret) bila variable/anon Supabase belum diset di GitHub Actions.
+const DEFAULT_PUBLIC_RSS_SOURCES = Object.freeze([
+  {
+    id: 'rss-bersuara-pusat',
+    label: 'Bersuara.co.id (Utama)',
+    url: 'https://www.bersuara.co.id/feeds/posts/default?alt=json',
+    category: '',
+    is_active: true,
+  },
+  {
+    id: 'rss-bersuara-jabar',
+    label: 'Jabar Bersuara',
+    url: 'https://jabar.bersuara.co.id/feeds/posts/default?alt=json',
+    category: 'Peristiwa Daerah',
+    is_active: true,
+  },
+]);
+
 // Allowlist field eksplisit: hanya metadata berita & versi publik yang boleh keluar ke GitHub Pages.
 const ALLOWED_FEED_ITEM_KEYS = Object.freeze([
   'id',
@@ -171,21 +189,33 @@ async function fetchActiveRssSources() {
   }
 
   // Opsi read-only minimal: baca hanya tabel publik rss_feed_sources dengan anon/publishable key
-  if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
-    console.warn(
-      '[snapshot] PUBLIC_RSS_SOURCES_JSON atau pasangan read-only SUPABASE_URL + SUPABASE_PUBLISHABLE_KEY belum diset; lewati fetch RSS.'
+  if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
+    try {
+      const endpoint =
+        `${SUPABASE_URL}/rest/v1/rss_feed_sources` +
+        `?select=id,label,url,category,is_active&is_active=eq.true&order=label.asc&limit=50`;
+      const rows = await fetchJsonWithTimeout(endpoint, {
+        apikey: SUPABASE_PUBLISHABLE_KEY,
+        Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+        Accept: 'application/json',
+      });
+      const normalized = Array.isArray(rows) ? normalizeSourceList(rows) : [];
+      if (normalized.length > 0) {
+        return normalized;
+      }
+    } catch (err) {
+      console.warn(
+        '[snapshot] Gagal membaca rss_feed_sources via Supabase read-only, pakai fallback RSS publik bawaan:',
+        err instanceof Error ? err.message : String(err)
+      );
+    }
+  } else {
+    console.info(
+      '[snapshot] PUBLIC_RSS_SOURCES_JSON / Supabase read-only belum diset; memakai daftar RSS publik bawaan.'
     );
-    return [];
   }
-  const endpoint =
-    `${SUPABASE_URL}/rest/v1/rss_feed_sources` +
-    `?select=id,label,url,category,is_active&is_active=eq.true&order=label.asc&limit=50`;
-  const rows = await fetchJsonWithTimeout(endpoint, {
-    apikey: SUPABASE_PUBLISHABLE_KEY,
-    Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
-    Accept: 'application/json',
-  });
-  return Array.isArray(rows) ? normalizeSourceList(rows) : [];
+
+  return normalizeSourceList([...DEFAULT_PUBLIC_RSS_SOURCES]);
 }
 
 function normalizeBloggerEntries(source, json) {
@@ -295,23 +325,33 @@ async function buildFeedSnapshot() {
   return true;
 }
 
+function readExistingMeta() {
+  try {
+    if (!fs.existsSync(META_PATH)) return {};
+    const parsed = JSON.parse(fs.readFileSync(META_PATH, 'utf8'));
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
 function writeMetaSnapshot() {
   fs.mkdirSync(path.dirname(META_PATH), { recursive: true });
-  const prev = fs.existsSync(META_PATH)
-    ? JSON.parse(fs.readFileSync(META_PATH, 'utf8'))
-    : {};
+  const prev = readExistingMeta();
   const nowIso = new Date().toISOString();
   const next = pickAllowedFields(
     {
       schemaVersion: 1,
       updatedAt: nowIso,
-      webVersion: prev.webVersion || '1.0.0',
-      apkVersion: prev.apkVersion || '1.0.0',
-      apkVersionCode: prev.apkVersionCode ?? null,
-      apkAssetName: prev.apkAssetName,
-      apkAvailable: prev.apkAvailable,
-      apkDownloadUrl: sanitizeHttpUrl(prev.apkDownloadUrl),
-      minSupportedWebVersion: prev.minSupportedWebVersion,
+      webVersion: prev.webVersion || '1.3.0',
+      apkVersion: prev.apkVersion || prev.webVersion || '1.3.0',
+      apkVersionCode: prev.apkVersionCode ?? 130,
+      apkAssetName: prev.apkAssetName || 'dasbor-bersuara-v1.3.0.apk',
+      apkAvailable: prev.apkAvailable ?? true,
+      apkDownloadUrl: sanitizeHttpUrl(
+        prev.apkDownloadUrl || 'https://img.bersuara.my.id/dasbor-bersuara-v1.3.0.apk'
+      ),
+      minSupportedWebVersion: prev.minSupportedWebVersion || '1.0.0',
       releaseNotes: Array.isArray(prev.releaseNotes) ? prev.releaseNotes : undefined,
       snapshotRevision: nowIso.replace(/[-:TZ.]/g, '').slice(0, 14),
       source: 'github-meta',
@@ -326,8 +366,9 @@ async function main() {
   const shouldBuildFeed =
     REFRESH_SCOPE === 'all' || REFRESH_SCOPE === 'feed' || REFRESH_SCOPE === 'articles';
   const feedUpdated = shouldBuildFeed ? await buildFeedSnapshot() : false;
-  const metaMissing = !fs.existsSync(META_PATH);
-  if (feedUpdated || REFRESH_SCOPE === 'meta' || metaMissing) {
+  const existingMeta = readExistingMeta();
+  const metaNeedsUpgrade = !existingMeta.webVersion || !existingMeta.apkVersion;
+  if (feedUpdated || REFRESH_SCOPE === 'meta' || metaNeedsUpgrade) {
     writeMetaSnapshot();
   } else {
     console.log('[snapshot] Tidak ada pembaruan feed baru; meta/version.json dipertahankan.');
