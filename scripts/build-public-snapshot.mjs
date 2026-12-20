@@ -6,6 +6,7 @@ import path from 'node:path';
 const OUT_DIR = path.resolve(process.cwd(), process.env.SNAPSHOT_OUT_DIR || '.');
 const META_PATH = path.join(OUT_DIR, 'meta', 'version.json');
 const FEED_PATH = path.join(OUT_DIR, 'feed', 'latest.json');
+const SOURCES_PATH = path.join(OUT_DIR, 'feed', 'sources.json');
 
 const SUPABASE_URL = (process.env.SUPABASE_URL || '').trim().replace(/\/+$/, '');
 // Hanya gunakan anon/publishable key read-only; JANGAN gunakan service_role di GitHub Actions.
@@ -162,7 +163,11 @@ async function fetchJsonWithTimeout(url, headers = {}) {
 
 function normalizeSourceList(rows) {
   return rows
-    .filter((s) => s && typeof s === 'object' && s.is_active !== false)
+    .filter((s) => {
+      if (!s || typeof s !== 'object') return false;
+      if (s.isActive === false || s.is_active === false) return false;
+      return true;
+    })
     .map((s) => ({
       id: String(s.id || '').trim(),
       label: String(s.label || 'Bersuara').trim(),
@@ -173,7 +178,30 @@ function normalizeSourceList(rows) {
 }
 
 async function fetchActiveRssSources() {
-  // Opsi tanpa secret: daftar URL RSS publik dapat diberikan melalui variabel PUBLIC_RSS_SOURCES_JSON
+  // 1. Sumber statis utama di GitHub: feed/sources.json (tanpa ketergantungan Supabase)
+  try {
+    if (fs.existsSync(SOURCES_PATH)) {
+      const rawText = fs.readFileSync(SOURCES_PATH, 'utf8');
+      const parsed = JSON.parse(rawText);
+      const list = Array.isArray(parsed)
+        ? parsed
+        : Array.isArray(parsed?.sources)
+          ? parsed.sources
+          : [];
+      const normalized = normalizeSourceList(list);
+      if (normalized.length > 0) {
+        console.log(`[snapshot] Memuat ${normalized.length} sumber RSS aktif dari feed/sources.json.`);
+        return normalized;
+      }
+    }
+  } catch (err) {
+    console.warn(
+      '[snapshot] Gagal membaca feed/sources.json lokal:',
+      err instanceof Error ? err.message : String(err)
+    );
+  }
+
+  // 2. Opsi override via Repository Variable PUBLIC_RSS_SOURCES_JSON
   if (PUBLIC_RSS_SOURCES_JSON) {
     try {
       const parsed = JSON.parse(PUBLIC_RSS_SOURCES_JSON);
@@ -188,12 +216,12 @@ async function fetchActiveRssSources() {
     }
   }
 
-  // Opsi read-only minimal: baca hanya tabel publik rss_feed_sources dengan anon/publishable key
+  // 3. Fallback opsional bila feed/sources.json belum ada dan env Supabase read-only tersedia
   if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
     try {
       const endpoint =
         `${SUPABASE_URL}/rest/v1/rss_feed_sources` +
-        `?select=id,label,url,category,is_active&is_active=eq.true&order=label.asc&limit=50`;
+        `?select=id,label,url,category,is_active&is_active=eq.true&order=label.asc&limit=200`;
       const rows = await fetchJsonWithTimeout(endpoint, {
         apikey: SUPABASE_PUBLISHABLE_KEY,
         Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
@@ -211,7 +239,7 @@ async function fetchActiveRssSources() {
     }
   } else {
     console.info(
-      '[snapshot] PUBLIC_RSS_SOURCES_JSON / Supabase read-only belum diset; memakai daftar RSS publik bawaan.'
+      '[snapshot] feed/sources.json belum ada; memakai daftar RSS publik bawaan.'
     );
   }
 
@@ -343,13 +371,13 @@ function writeMetaSnapshot() {
     {
       schemaVersion: 1,
       updatedAt: nowIso,
-      webVersion: prev.webVersion || '1.3.0',
-      apkVersion: prev.apkVersion || prev.webVersion || '1.3.0',
-      apkVersionCode: prev.apkVersionCode ?? 130,
-      apkAssetName: prev.apkAssetName || 'dasbor-bersuara-v1.3.0.apk',
+      webVersion: prev.webVersion || '1.4.0',
+      apkVersion: prev.apkVersion || prev.webVersion || '1.4.0',
+      apkVersionCode: prev.apkVersionCode ?? 140,
+      apkAssetName: prev.apkAssetName || 'dasbor-bersuara-v1.4.0.apk',
       apkAvailable: prev.apkAvailable ?? true,
       apkDownloadUrl: sanitizeHttpUrl(
-        prev.apkDownloadUrl || 'https://img.bersuara.my.id/dasbor-bersuara-v1.3.0.apk'
+        prev.apkDownloadUrl || 'https://img.bersuara.my.id/dasbor-bersuara-v1.4.0.apk'
       ),
       minSupportedWebVersion: prev.minSupportedWebVersion || '1.0.0',
       releaseNotes: Array.isArray(prev.releaseNotes) ? prev.releaseNotes : undefined,
