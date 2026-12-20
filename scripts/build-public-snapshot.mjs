@@ -1,0 +1,340 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+// Default output langsung ke root repo (feed/latest.json & meta/version.json)
+// selaras dengan struktur GitHub Pages timbersuara/satusuara.
+const OUT_DIR = path.resolve(process.cwd(), process.env.SNAPSHOT_OUT_DIR || '.');
+const META_PATH = path.join(OUT_DIR, 'meta', 'version.json');
+const FEED_PATH = path.join(OUT_DIR, 'feed', 'latest.json');
+
+const SUPABASE_URL = (process.env.SUPABASE_URL || '').trim().replace(/\/+$/, '');
+// Hanya gunakan anon/publishable key read-only; JANGAN gunakan service_role di GitHub Actions.
+const SUPABASE_PUBLISHABLE_KEY = (
+  process.env.SUPABASE_PUBLISHABLE_KEY ||
+  process.env.SUPABASE_ANON_KEY ||
+  ''
+).trim();
+const PUBLIC_RSS_SOURCES_JSON = (process.env.PUBLIC_RSS_SOURCES_JSON || '').trim();
+const REFRESH_SCOPE = (process.env.REFRESH_SCOPE || 'all').trim().toLowerCase();
+const MAX_FEED_ITEMS = 150;
+const FETCH_TIMEOUT_MS = 12_000;
+
+// Allowlist field eksplisit: hanya metadata berita & versi publik yang boleh keluar ke GitHub Pages.
+const ALLOWED_FEED_ITEM_KEYS = Object.freeze([
+  'id',
+  'judul',
+  'kategori',
+  'ringkasan',
+  'gambarUrl',
+  'penulisNama',
+  'channelKey',
+  'channelLabel',
+  'bloggerPostId',
+  'bloggerPostUrl',
+  'rssBlogId',
+  'rssPostId',
+  'rssSourceUrl',
+  'rssFeedTitle',
+  'rssEntryKey',
+  'createdAt',
+  'updatedAt',
+  'labels',
+]);
+
+const ALLOWED_META_KEYS = Object.freeze([
+  'schemaVersion',
+  'updatedAt',
+  'webVersion',
+  'apkVersion',
+  'apkVersionCode',
+  'apkAssetName',
+  'apkAvailable',
+  'apkDownloadUrl',
+  'minSupportedWebVersion',
+  'releaseNotes',
+  'snapshotRevision',
+  'source',
+]);
+
+// Pertahanan berlapis: blokir field sensitif apa pun bila tidak sengaja terselip.
+const FORBIDDEN_PRIVATE_KEY_RE =
+  /(nik|ktp|alamat|email|wa|whatsapp|telepon|phone|hp|saldo|balance|mutasi|transaction|topup|iuran|dues|no_?kta|nomor_?st|nomor_?sk|uid|token|password|secret|private)/i;
+
+function pickAllowedFields(raw, allowedKeys) {
+  const out = {};
+  if (!raw || typeof raw !== 'object') return out;
+  for (const key of allowedKeys) {
+    if (FORBIDDEN_PRIVATE_KEY_RE.test(key)) continue;
+    const value = raw[key];
+    if (value === undefined || value === null || value === '') continue;
+    if (Array.isArray(value)) {
+      const cleaned = value
+        .map((v) => String(v || '').trim())
+        .filter(Boolean)
+        .slice(0, 8);
+      if (cleaned.length > 0) out[key] = cleaned;
+    } else if (typeof value === 'string') {
+      out[key] = value.trim();
+    } else if (typeof value === 'number' || typeof value === 'boolean') {
+      out[key] = value;
+    }
+  }
+  return out;
+}
+
+function stripHtml(raw = '') {
+  return String(raw)
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function truncate(text, max = 260) {
+  const clean = String(text || '').trim();
+  if (clean.length <= max) return clean;
+  return `${clean.slice(0, max - 1).trimEnd()}…`;
+}
+
+function sanitizeHttpUrl(rawUrl) {
+  const trimmed = String(rawUrl || '').trim();
+  if (!/^https?:\/\//i.test(trimmed)) return '';
+  return trimmed;
+}
+
+function extractFirstImageUrl(entry, html) {
+  const thumb = entry?.media$thumbnail?.url;
+  if (typeof thumb === 'string' && /^https?:\/\//i.test(thumb)) {
+    return thumb.replace(/\/s72(-c)?\//, '/s640/');
+  }
+  const match = String(html || '').match(/<img[^>]+src=["'](https?:\/\/[^"']+)["']/i);
+  return match?.[1] || '';
+}
+
+function ensureAltJsonUrl(rawUrl) {
+  const trimmed = sanitizeHttpUrl(rawUrl);
+  if (!trimmed) return '';
+  if (/[?&]alt=json\b/i.test(trimmed)) return trimmed;
+  if (/\/feeds\/posts\//i.test(trimmed)) {
+    return `${trimmed}${trimmed.includes('?') ? '&' : '?'}alt=json&max-results=30`;
+  }
+  return trimmed;
+}
+
+async function fetchJsonWithTimeout(url, headers = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+  try {
+    const res = await fetch(url, { headers, signal: controller.signal });
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status} untuk ${url}`);
+    }
+    return await res.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function normalizeSourceList(rows) {
+  return rows
+    .filter((s) => s && typeof s === 'object' && s.is_active !== false)
+    .map((s) => ({
+      id: String(s.id || '').trim(),
+      label: String(s.label || 'Bersuara').trim(),
+      url: sanitizeHttpUrl(s.url),
+      category: String(s.category || '').trim(),
+    }))
+    .filter((s) => Boolean(s.url));
+}
+
+async function fetchActiveRssSources() {
+  // Opsi tanpa secret: daftar URL RSS publik dapat diberikan melalui variabel PUBLIC_RSS_SOURCES_JSON
+  if (PUBLIC_RSS_SOURCES_JSON) {
+    try {
+      const parsed = JSON.parse(PUBLIC_RSS_SOURCES_JSON);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return normalizeSourceList(parsed);
+      }
+    } catch (err) {
+      console.warn(
+        '[snapshot] PUBLIC_RSS_SOURCES_JSON tidak valid:',
+        err instanceof Error ? err.message : String(err)
+      );
+    }
+  }
+
+  // Opsi read-only minimal: baca hanya tabel publik rss_feed_sources dengan anon/publishable key
+  if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
+    console.warn(
+      '[snapshot] PUBLIC_RSS_SOURCES_JSON atau pasangan read-only SUPABASE_URL + SUPABASE_PUBLISHABLE_KEY belum diset; lewati fetch RSS.'
+    );
+    return [];
+  }
+  const endpoint =
+    `${SUPABASE_URL}/rest/v1/rss_feed_sources` +
+    `?select=id,label,url,category,is_active&is_active=eq.true&order=label.asc&limit=50`;
+  const rows = await fetchJsonWithTimeout(endpoint, {
+    apikey: SUPABASE_PUBLISHABLE_KEY,
+    Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+    Accept: 'application/json',
+  });
+  return Array.isArray(rows) ? normalizeSourceList(rows) : [];
+}
+
+function normalizeBloggerEntries(source, json) {
+  const feed = json?.feed;
+  const entries = Array.isArray(feed?.entry) ? feed.entry : [];
+  const feedTitle = String(feed?.title?.$t || source.label || 'Bersuara').trim();
+
+  return entries
+    .map((entry) => {
+      const links = Array.isArray(entry?.link) ? entry.link : [];
+      const altLink = sanitizeHttpUrl(
+        links.find((l) => l?.rel === 'alternate' && l?.href)?.href || ''
+      );
+      const rawId = String(entry?.id?.$t || altLink || '').trim();
+      if (!rawId) return null;
+
+      const postIdMatch = rawId.match(/post-(\d+)/i);
+      const blogIdMatch = rawId.match(/blog-(\d+)/i);
+      const judul = stripHtml(entry?.title?.$t || '') || 'Berita Bersuara';
+      const rawHtml = String(entry?.content?.$t || entry?.summary?.$t || '');
+      const plainText = stripHtml(rawHtml);
+      const labels = Array.isArray(entry?.category)
+        ? entry.category.map((c) => String(c?.term || '').trim()).filter(Boolean)
+        : [];
+      const kategori = labels[0] || String(source.category || 'Berita Terkini').trim();
+      const published = String(entry?.published?.$t || entry?.updated?.$t || new Date().toISOString());
+      const updated = String(entry?.updated?.$t || published);
+      const penulisNama =
+        String(entry?.author?.[0]?.name?.$t || '').trim() || 'Redaksi Bersuara';
+      const gambarUrl = sanitizeHttpUrl(extractFirstImageUrl(entry, rawHtml));
+
+      const candidate = {
+        id: rawId,
+        judul,
+        kategori,
+        ringkasan: truncate(plainText, 260),
+        gambarUrl,
+        penulisNama,
+        channelKey: String(source.id || '').trim(),
+        channelLabel: String(source.label || feedTitle).trim(),
+        bloggerPostId: postIdMatch?.[1] || '',
+        bloggerPostUrl: altLink,
+        rssBlogId: blogIdMatch?.[1] || '',
+        rssPostId: postIdMatch?.[1] || '',
+        rssSourceUrl: sanitizeHttpUrl(source.url),
+        rssFeedTitle: feedTitle,
+        rssEntryKey: `${source.id || 'rss'}:${postIdMatch?.[1] || altLink || rawId}`,
+        createdAt: published,
+        updatedAt: updated,
+        labels,
+      };
+
+      return pickAllowedFields(candidate, ALLOWED_FEED_ITEM_KEYS);
+    })
+    .filter((item) => item && item.id && item.judul);
+}
+
+async function buildFeedSnapshot() {
+  const sources = await fetchActiveRssSources();
+  if (sources.length === 0) {
+    console.warn('[snapshot] Tidak ada sumber RSS aktif yang terbaca; pertahankan feed/latest.json lama.');
+    return false;
+  }
+
+  const seen = new Set();
+  const collected = [];
+
+  for (const source of sources) {
+    const feedUrl = ensureAltJsonUrl(source.url);
+    if (!feedUrl) continue;
+    try {
+      const json = await fetchJsonWithTimeout(feedUrl, { Accept: 'application/json' });
+      const items = normalizeBloggerEntries(source, json);
+      for (const item of items) {
+        const dedupeKey = item.bloggerPostUrl || item.rssEntryKey || item.id;
+        if (seen.has(dedupeKey)) continue;
+        seen.add(dedupeKey);
+        collected.push(item);
+      }
+      console.log(`[snapshot] OK ${source.label}: ${items.length} artikel`);
+    } catch (err) {
+      console.warn(
+        `[snapshot] Lewati ${source.label}: ${err instanceof Error ? err.message : String(err)}`
+      );
+    }
+  }
+
+  if (collected.length === 0) {
+    console.warn('[snapshot] Semua fetch RSS kosong; pertahankan feed/latest.json lama.');
+    return false;
+  }
+
+  collected.sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
+  const trimmedItems = collected.slice(0, MAX_FEED_ITEMS);
+
+  const payload = {
+    schemaVersion: 1,
+    updatedAt: new Date().toISOString(),
+    source: 'github-pages-snapshot',
+    totalItems: trimmedItems.length,
+    items: trimmedItems,
+  };
+
+  fs.mkdirSync(path.dirname(FEED_PATH), { recursive: true });
+  fs.writeFileSync(FEED_PATH, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
+  console.log(`[snapshot] Menulis ${FEED_PATH} (${trimmedItems.length} artikel).`);
+  return true;
+}
+
+function writeMetaSnapshot() {
+  fs.mkdirSync(path.dirname(META_PATH), { recursive: true });
+  const prev = fs.existsSync(META_PATH)
+    ? JSON.parse(fs.readFileSync(META_PATH, 'utf8'))
+    : {};
+  const nowIso = new Date().toISOString();
+  const next = pickAllowedFields(
+    {
+      schemaVersion: 1,
+      updatedAt: nowIso,
+      webVersion: prev.webVersion || '1.0.0',
+      apkVersion: prev.apkVersion || '1.0.0',
+      apkVersionCode: prev.apkVersionCode ?? null,
+      apkAssetName: prev.apkAssetName,
+      apkAvailable: prev.apkAvailable,
+      apkDownloadUrl: sanitizeHttpUrl(prev.apkDownloadUrl),
+      minSupportedWebVersion: prev.minSupportedWebVersion,
+      releaseNotes: Array.isArray(prev.releaseNotes) ? prev.releaseNotes : undefined,
+      snapshotRevision: nowIso.replace(/[-:TZ.]/g, '').slice(0, 14),
+      source: 'github-meta',
+    },
+    ALLOWED_META_KEYS
+  );
+  fs.writeFileSync(META_PATH, `${JSON.stringify(next, null, 2)}\n`, 'utf8');
+  console.log(`[snapshot] Menulis ${META_PATH}`);
+}
+
+async function main() {
+  const shouldBuildFeed =
+    REFRESH_SCOPE === 'all' || REFRESH_SCOPE === 'feed' || REFRESH_SCOPE === 'articles';
+  const feedUpdated = shouldBuildFeed ? await buildFeedSnapshot() : false;
+  const metaMissing = !fs.existsSync(META_PATH);
+  if (feedUpdated || REFRESH_SCOPE === 'meta' || metaMissing) {
+    writeMetaSnapshot();
+  } else {
+    console.log('[snapshot] Tidak ada pembaruan feed baru; meta/version.json dipertahankan.');
+  }
+}
+
+main().catch((err) => {
+  console.error('[snapshot] Gagal membangun snapshot publik:', err);
+  process.exitCode = 1;
+});
