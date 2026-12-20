@@ -1,12 +1,40 @@
-name: Update Public Feed
+name: Update Public Feed Snapshot
+
+# Selaras dengan repo snapshot aktif: timbersuara/satusuara
+# Output: feed/latest.json & meta/version.json (hanya data publik via allowlist).
+# Memakai GITHUB_TOKEN bawaan GitHub Actions — tidak perlu menambah secret admin/service_role.
 
 on:
+  schedule:
+    - cron: '0 */6 * * *'
   workflow_dispatch:
     inputs:
       reason:
-        description: "Alasan refresh dari Dasbor Bersuara"
+        description: 'Alasan pembaruan snapshot'
         required: false
-        default: "admin-refresh"
+        default: 'admin-refresh'
+        type: string
+      scope:
+        description: 'Bagian snapshot yang diperbarui'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - feed
+          - articles
+          - guides
+          - legal
+          - meta
+      requested_by:
+        description: 'Nama admin/redaksi pemicu'
+        required: false
+        default: 'scheduler'
+        type: string
+
+concurrency:
+  group: satusuara-feed-refresh
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -14,26 +42,66 @@ permissions:
 jobs:
   update-feed:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Ensure public feed files exist
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build feed/latest.json and meta/version.json
+        env:
+          REFRESH_REASON: ${{ github.event.inputs.reason || 'schedule' }}
+          REFRESH_SCOPE: ${{ github.event.inputs.scope || 'all' }}
+          REQUESTED_BY: ${{ github.event.inputs.requested_by || 'scheduler' }}
+          # Opsi tanpa secret: isi Repository Variable PUBLIC_RSS_SOURCES_JSON berisi array URL RSS publik.
+          PUBLIC_RSS_SOURCES_JSON: ${{ vars.PUBLIC_RSS_SOURCES_JSON }}
+          # Opsi read-only minimal (opsional bila tidak memakai PUBLIC_RSS_SOURCES_JSON):
+          # Hanya gunakan URL + anon/publishable key read-only; JANGAN simpan service_role di GitHub.
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
         run: |
-          mkdir -p meta feed guides legal
-          if [ ! -f feed/latest.json ]; then
-            echo '{"updated_at":"'$(date -u +%Y-%m-%dT%H:%M:%SZ)'","items":[]}' > feed/latest.json
-          fi
-          if [ ! -f meta/version.json ]; then
-            echo '{"app":"dasbor-bersuara","updated_at":"'$(date -u +%Y-%m-%dT%H:%M:%SZ)'"}' > meta/version.json
+          echo "Memperbarui snapshot reason=${REFRESH_REASON} scope=${REFRESH_SCOPE} oleh ${REQUESTED_BY}"
+          if [ -f "scripts/build-public-snapshot.mjs" ]; then
+            node scripts/build-public-snapshot.mjs
+          else
+            echo "::warning::scripts/build-public-snapshot.mjs tidak ditemukan; mempertahankan feed/latest.json dan meta/version.json yang sudah ada."
           fi
 
-      - name: Commit if changed
+      - name: Validate snapshot JSON if present
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add meta feed guides legal
-          if ! git diff --staged --quiet; then
-            git commit -m "chore(feed): refresh public snapshot"
-            git push
+          node -e '
+            const fs = require("node:fs");
+            for (const file of ["feed/latest.json", "meta/version.json"]) {
+              if (!fs.existsSync(file)) continue;
+              const parsed = JSON.parse(fs.readFileSync(file, "utf8"));
+              if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+                throw new Error(`Format JSON tidak valid pada ${file}`);
+              }
+              if (file === "feed/latest.json" && !Array.isArray(parsed.items)) {
+                throw new Error(`${file} harus memiliki array items`);
+              }
+              console.log(`Validasi OK: ${file}`);
+            }
+          '
+
+      - name: Commit if changed
+        env:
+          REFRESH_REASON: ${{ github.event.inputs.reason || 'schedule' }}
+          REFRESH_SCOPE: ${{ github.event.inputs.scope || 'all' }}
+        run: |
+          git config user.name "bersuara-snapshot-bot"
+          git config user.email "bot@bersuara.co.id"
+          [ -d feed ] && git add feed/ || true
+          [ -d meta ] && git add meta/ || true
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan snapshot (idempoten, tidak ada commit baru)."
+            exit 0
           fi
+          echo "Ringkasan perubahan snapshot:"
+          git diff --cached --stat
+          git commit -m "chore(feed): update snapshot (${REFRESH_REASON} / ${REFRESH_SCOPE})"
+          git push
