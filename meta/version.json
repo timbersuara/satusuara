@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-20T16:16:03.405Z",
+  "updatedAt": "2026-12-20T18:42:57.954Z",
   "webVersion": "1.4.0",
   "apkVersion": "1.4.0",
   "apkVersionCode": 140,
@@ -12,6 +12,6 @@
     "Unduhan Android APK v1.4.0 langsung dari tautan resmi img.bersuara.my.id.",
     "Fitur alur salin berurutan step-by-step, perbaikan tata letak overlay Blogger, dan notifikasi status bar native."
   ],
-  "snapshotRevision": "20261220161603",
+  "snapshotRevision": "20261220184257",
   "source": "github-meta"
 }
