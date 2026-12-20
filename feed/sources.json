@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-20T16:15:55.531Z",
+  "source": "github-static-sources",
+  "totalSources": 36,
+  "sources": [
+    {
+      "id": "rss_mxpzvtt6_bef9",
+      "label": "Aceh Bersuara",
+      "url": "https://aceh.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
+      "isActive": true,
+      "createdAt": "2026-12-16T10:35:53.13+00:00",
+      "updatedAt": "2026-12-16T10:35:53.13+00:00"
+    },
+    {
+      "id": "rss-aceh-bersuara",
+      "label": "Aceh Bersuara",
+      "url": "https://aceh.bersuara.co.id/feeds/posts/default?alt=json",
+      "isActive": true,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-12-20T00:00:00.000Z"
+    },
+    {
+      "id": "rss-bersuara-pusat",
+      "label": "Bersuara.co.id (Utama)",
+      "url": "https://www.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
+      "isActive": true,
+      "createdAt": "2026-12-16T10:29:29.87042+00:00",
+      "updatedAt": "2026-12-16T10:48:18.218+00:00"
+    },
+    {
+      "id": "rss_mxq047iv_ga1e",
+      "label": "Bola Bersuara",
+      "url": "https://bola.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
+      "isActive": true,
+      "createdAt": "2026-12-16T10:42:24.151+00:00",
+      "updatedAt": "2026-12-16T10:47:40.576+00:00"
+    },
+    {
+      "id": "rss-bola-bersuara",
+      "label": "Bola Bersuara",
+      "url": "https://bola.bersuara.co.id/feeds/posts/default?alt=json",
+      "isActive": true,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-12-20T00:00:00.000Z"
+    },
+    {
+      "id": "rss_mxq00x2z_kaof",
+      "label": "Desa Bersuara",
+      "url": "https://desa.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
+      "isActive": true,
+      "createdAt": "2026-12-16T10:39:50.651+00:00",
+      "updatedAt": "2026-12-16T10:39:50.651+00:00"
+    },
+    {
+      "id": "rss-desa-bersuara",
+      "label": "Desa Bersuara",
+      "url": "https://desa.bersuara.co.id/feeds/posts/default?alt=json",
+      "isActive": true,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-12-20T00:00:00.000Z"
+    },
+    {
+      "id": "rss_mxq01ick_4wsu",
+      "label": "Indonesia Bersuara",
+      "url": "https://indonesia.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
+      "isActive": true,
+      "createdAt": "2026-12-16T10:40:18.212+00:00",
+      "updatedAt": "2026-12-16T10:48:02.676+00:00"
+    },
+    {
+      "id": "rss-indonesia-bersuara",
+      "label": "Indonesia Bersuara",
+      "url": "https://indonesia.bersuara.co.id/feeds/posts/default?alt=json",
+      "isActive": true,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-12-20T00:00:00.000Z"
+    },
+    {
+      "id": "rss-bersuara-jabar",
+      "label": "Jabar Bersuara",
+      "url": "https://jabar.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
+      "isActive": true,
+      "createdAt": "2026-12-16T10:29:29.87042+00:00",
+      "updatedAt": "2026-12-16T10:48:28.655+00:00"
+    },
+    {
+      "id": "rss_mxt6hz4x_v78h",
+      "label": "Jakarta Bersuara",
+      "url": "https://jakarta.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
+      "isActive": true,
+      "createdAt": "2026-12-18T16:04:22.689+00:00",
+      "updatedAt": "2026-12-18T16:04:22.689+00:00"
+    },
+    {
+      "id": "rss-jakarta-bersuara",
+      "label": "Jakarta Bersuara",
+      "url": "https://jakarta.bersuara.co.id/feeds/posts/default?alt=json",
+      "isActive": true,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-12-20T00:00:00.000Z"
+    },
+    {
+      "id": "rss_mxqd7gw0_f2uh",
+      "label": "Jateng Bersuara",
+      "url": "https://jateng.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
+      "isActive": true,
+      "createdAt": "2026-12-16T16:48:51.264+00:00",
+      "updatedAt": "2026-12-16T16:48:51.264+00:00"
+    },
+    {
+      "id": "rss-jateng-bersuara",
+      "label": "Jateng Bersuara",
+      "url": "https://jateng.bersuara.co.id/feeds/posts/default?alt=json",
+      "isActive": true,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-12-20T00:00:00.000Z"
+    },
+    {
+      "id": "rss_mxqd7xco_4sno",
+      "label": "Jatim Bersuara",
+      "url": "https://jatim.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
+      "isActive": true,
+      "createdAt": "2026-12-16T16:49:12.6+00:00",
+      "updatedAt": "2026-12-16T16:49:12.6+00:00"
+    },
+    {
+      "id": "rss-jatim-bersuara",
+      "label": "Jatim Bersuara",
+      "url": "https://jatim.bersuara.co.id/feeds/posts/default?alt=json",
+      "isActive": true,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-12-20T00:00:00.000Z"
+    },
+    {
+      "id": "rss_mxq009ok_r6n0",
+      "label": "Jejak Kasus",
+      "url": "https://jejakkasus.id/feeds/posts/default?alt=json&max-results=20",
+      "isActive": true,
+      "createdAt": "2026-12-16T10:39:20.324+00:00",
+      "updatedAt": "2026-12-16T10:39:20.324+00:00"
+    },
+    {
+      "id": "rss-jejak-kasus",
+      "label": "Jejak Kasus",
+      "url": "https://jejakkasus.id/feeds/posts/default?alt=json",
+      "isActive": true,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-12-20T00:00:00.000Z"
+    },
+    {
+      "id": "rss_mxq03riz_h2ji",
+      "label": "Jejak Kasus Group",
+      "url": "https://jejakkasusgroup.co.id/feeds/posts/default?alt=json&max-results=20",
+      "isActive": true,
+      "createdAt": "2026-12-16T10:42:03.419+00:00",
+      "updatedAt": "2026-12-16T10:42:03.419+00:00"
+    },
+    {
+      "id": "rss-jejak-kasus-group",
+      "label": "Jejak Kasus Group",
+      "url": "https://jejakkasusgroup.co.id/feeds/posts/default?alt=json",
+      "isActive": true,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-12-20T00:00:00.000Z"
+    },
+    {
+      "id": "rss_mxryi91s_is2h",
+      "label": "kepri Bersuara",
+      "url": "https://kepri.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
+      "isActive": true,
+      "createdAt": "2026-12-17T19:32:52.432+00:00",
+      "updatedAt": "2026-12-17T19:32:52.432+00:00"
+    },
+    {
+      "id": "rss-kepri-bersuara",
+      "label": "Kepri Bersuara",
+      "url": "https://kepri.bersuara.co.id/feeds/posts/default?alt=json",
+      "isActive": true,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-12-20T00:00:00.000Z"
+    },
+    {
+      "id": "rss_mxpzzrfu_yap1",
+      "label": "Liputan Khusus",
+      "url": "https://liputankhusus.id/feeds/posts/default?alt=json&max-results=20",
+      "isActive": true,
+      "createdAt": "2026-12-16T10:38:56.682+00:00",
+      "updatedAt": "2026-12-16T10:38:56.682+00:00"
+    },
+    {
+      "id": "rss-liputan-khusus",
+      "label": "Liputan Khusus",
+      "url": "https://liputankhusus.id/feeds/posts/default?alt=json",
+      "isActive": true,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-12-20T00:00:00.000Z"
+    },
+    {
+      "id": "rss_mxrygwue_5xaa",
+      "label": "Olahraga Bersuara",
+      "url": "https://olahraga.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
+      "isActive": true,
+      "createdAt": "2026-12-17T19:31:49.958+00:00",
+      "updatedAt": "2026-12-17T19:31:49.958+00:00"
+    },
+    {
+      "id": "rss-olahraga-bersuara",
+      "label": "Olahraga Bersuara",
+      "url": "https://olahraga.bersuara.co.id/feeds/posts/default?alt=json",
+      "isActive": true,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-12-20T00:00:00.000Z"
+    },
+    {
+      "id": "rss_mxpzwb35_q634",
+      "label": "Polri Bersuara",
+      "url": "https://polri.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
+      "isActive": true,
+      "createdAt": "2026-12-16T10:36:15.521+00:00",
+      "updatedAt": "2026-12-16T10:36:15.521+00:00"
+    },
+    {
+      "id": "rss-polri-bersuara",
+      "label": "Polri Bersuara",
+      "url": "https://polri.bersuara.co.id/feeds/posts/default?alt=json",
+      "isActive": true,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-12-20T00:00:00.000Z"
+    },
+    {
+      "id": "rss_mxq0a2wn_jpyf",
+      "label": "Rakyat Bersuara",
+      "url": "https://rakyat.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
+      "isActive": true,
+      "createdAt": "2026-12-16T10:46:58.103+00:00",
+      "updatedAt": "2026-12-16T10:46:58.103+00:00"
+    },
+    {
+      "id": "rss-rakyat-bersuara",
+      "label": "Rakyat Bersuara",
+      "url": "https://rakyat.bersuara.co.id/feeds/posts/default?alt=json",
+      "isActive": true,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-12-20T00:00:00.000Z"
+    },
+    {
+      "id": "rss_mxryhj9p_f9zk",
+      "label": "Sumbar Bersuara",
+      "url": "https://sumbar.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
+      "isActive": true,
+      "createdAt": "2026-12-17T19:32:19.021+00:00",
+      "updatedAt": "2026-12-17T19:32:19.021+00:00"
+    },
+    {
+      "id": "rss-sumbar-bersuara",
+      "label": "Sumbar Bersuara",
+      "url": "https://sumbar.bersuara.co.id/feeds/posts/default?alt=json",
+      "isActive": true,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-12-20T00:00:00.000Z"
+    },
+    {
+      "id": "rss_mxqd6t7c_fqvs",
+      "label": "Sumut Bersuara",
+      "url": "https://sumut.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
+      "isActive": true,
+      "createdAt": "2026-12-16T16:48:20.568+00:00",
+      "updatedAt": "2026-12-16T16:48:20.568+00:00"
+    },
+    {
+      "id": "rss-sumut-bersuara",
+      "label": "Sumut Bersuara",
+      "url": "https://sumut.bersuara.co.id/feeds/posts/default?alt=json",
+      "isActive": true,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-12-20T00:00:00.000Z"
+    },
+    {
+      "id": "rss_mxq02p3f_f4xz",
+      "label": "Update 24 jam",
+      "url": "https://update24jam.id/feeds/posts/default?alt=json&max-results=20",
+      "isActive": true,
+      "createdAt": "2026-12-16T10:41:13.611+00:00",
+      "updatedAt": "2026-12-16T10:41:13.611+00:00"
+    },
+    {
+      "id": "rss-update-24-jam",
+      "label": "Update 24 jam",
+      "url": "https://update24jam.id/feeds/posts/default?alt=json",
+      "isActive": true,
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-12-20T00:00:00.000Z"
+    }
+  ]
+}
