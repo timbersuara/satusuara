@@ -1,1 +1,17 @@
-{"app":"dasbor-bersuara","updated_at":"2026-12-18T21:32:53Z"}
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-20T16:00:54.139Z",
+  "webVersion": "1.4.0",
+  "apkVersion": "1.4.0",
+  "apkVersionCode": 140,
+  "apkAssetName": "dasbor-bersuara-v1.4.0.apk",
+  "apkAvailable": true,
+  "apkDownloadUrl": "https://img.bersuara.my.id/dasbor-bersuara-v1.4.0.apk",
+  "minSupportedWebVersion": "1.0.0",
+  "releaseNotes": [
+    "Unduhan Android APK v1.4.0 langsung dari tautan resmi img.bersuara.my.id.",
+    "Fitur alur salin berurutan step-by-step, perbaikan tata letak overlay Blogger, dan notifikasi status bar native."
+  ],
+  "snapshotRevision": "20261220160054",
+  "source": "github-meta"
+}
