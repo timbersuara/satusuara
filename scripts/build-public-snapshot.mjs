@@ -246,10 +246,104 @@ async function fetchActiveRssSources() {
   return normalizeSourceList([...DEFAULT_PUBLIC_RSS_SOURCES]);
 }
 
+function isOpaqueGeneratedChannelId(raw = '') {
+  const trimmed = String(raw || '').trim();
+  if (!trimmed) return true;
+  const normalized = trimmed.replace(/\s+/g, '-').toLowerCase();
+  return (
+    /^rss[-_]/i.test(normalized) ||
+    /^cdn[-_]/i.test(normalized) ||
+    /^custom-blog-\d+$/i.test(normalized) ||
+    /^(?:blog|ch|channel)[-_]?\d{4,}$/i.test(normalized) ||
+    /^\d{5,}$/.test(normalized)
+  );
+}
+
+function capitalizeChannelSlug(slug = '') {
+  return String(slug || '')
+    .replace(/[-_]+/g, ' ')
+    .trim()
+    .replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+
+function extractHostAndSubdomain(rawUrl = '') {
+  const trimmed = String(rawUrl || '').trim();
+  if (!trimmed) return { host: '', subdomain: '' };
+  try {
+    const parsed = new URL(/^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`);
+    const host = parsed.hostname.toLowerCase();
+    if (!host) return { host: '', subdomain: '' };
+    if (host === 'bersuara.co.id' || host === 'www.bersuara.co.id') {
+      return { host, subdomain: 'www' };
+    }
+    if (host.endsWith('.bersuara.co.id')) {
+      return { host, subdomain: host.slice(0, -'.bersuara.co.id'.length) };
+    }
+    if (host.endsWith('.blogspot.com')) {
+      return { host, subdomain: host.slice(0, -'.blogspot.com'.length) };
+    }
+    const cleanHost = host.replace(/^www\./, '');
+    return { host, subdomain: cleanHost.split('.')[0] || cleanHost };
+  } catch {
+    return { host: '', subdomain: '' };
+  }
+}
+
+function normalizeFeedChannelLabel(rawLabel = '', fallbackUrl = '') {
+  const trimmed = String(rawLabel || '').trim();
+  if (trimmed && !isOpaqueGeneratedChannelId(trimmed)) {
+    const looksLikeHostOrUrl =
+      /^https?:\/\//i.test(trimmed) ||
+      /^[a-z0-9-]+(?:\.[a-z0-9-]+)+(?::\d+)?(?:\/.*)?$/i.test(trimmed);
+    if (looksLikeHostOrUrl) {
+      const { host, subdomain } = extractHostAndSubdomain(trimmed);
+      if (host === 'bersuara.co.id' || host === 'www.bersuara.co.id') {
+        return 'Bersuara.co.id';
+      }
+      if (host.endsWith('.bersuara.co.id') && subdomain && subdomain !== 'www') {
+        return capitalizeChannelSlug(subdomain);
+      }
+      if (host.endsWith('.blogspot.com') && subdomain) {
+        return capitalizeChannelSlug(subdomain);
+      }
+      if (host) {
+        return host.replace(/^www\./, '');
+      }
+    }
+    return trimmed;
+  }
+
+  const { host, subdomain } = extractHostAndSubdomain(fallbackUrl);
+  if (host === 'bersuara.co.id' || host === 'www.bersuara.co.id') {
+    return 'Bersuara.co.id';
+  }
+  if (subdomain && subdomain !== 'www') {
+    return capitalizeChannelSlug(subdomain);
+  }
+  return host ? host.replace(/^www\./, '') : 'Bersuara.co.id';
+}
+
+function resolveSemanticChannelKey(source, altLink = '') {
+  const { subdomain } = extractHostAndSubdomain(altLink || source?.url || '');
+  if (subdomain) {
+    return subdomain.toLowerCase();
+  }
+  const sourceId = String(source?.id || '').trim();
+  if (sourceId && !isOpaqueGeneratedChannelId(sourceId)) {
+    return sourceId.toLowerCase();
+  }
+  const normalizedLabel = normalizeFeedChannelLabel(source?.label || '', altLink || source?.url || '');
+  const slug = normalizedLabel
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return slug || 'www';
+}
+
 function normalizeBloggerEntries(source, json) {
   const feed = json?.feed;
   const entries = Array.isArray(feed?.entry) ? feed.entry : [];
-  const feedTitle = String(feed?.title?.$t || source.label || 'Bersuara').trim();
+  const rawFeedTitle = String(feed?.title?.$t || '').trim();
 
   return entries
     .map((entry) => {
@@ -274,6 +368,22 @@ function normalizeBloggerEntries(source, json) {
       const penulisNama =
         String(entry?.author?.[0]?.name?.$t || '').trim() || 'Redaksi Bersuara';
       const gambarUrl = sanitizeHttpUrl(extractFirstImageUrl(entry, rawHtml));
+      const referenceUrl = altLink || sanitizeHttpUrl(source.url);
+      const channelKey = resolveSemanticChannelKey(source, referenceUrl);
+      const { subdomain } = extractHostAndSubdomain(referenceUrl);
+      const cleanSourceLabel = normalizeFeedChannelLabel(source.label, referenceUrl);
+      const cleanFeedTitle = normalizeFeedChannelLabel(rawFeedTitle, referenceUrl);
+      const isGenericMainTitle =
+        !cleanFeedTitle ||
+        /^bersuara\.co\.id$/i.test(cleanFeedTitle) ||
+        /^www\.bersuara\.co\.id$/i.test(cleanFeedTitle);
+      const channelLabel =
+        cleanSourceLabel && !/^bersuara$/i.test(cleanSourceLabel)
+          ? cleanSourceLabel
+          : subdomain && subdomain !== 'www' && isGenericMainTitle
+            ? capitalizeChannelSlug(subdomain)
+            : cleanFeedTitle;
+      const feedTitle = cleanFeedTitle || channelLabel;
 
       const candidate = {
         id: rawId,
@@ -282,15 +392,15 @@ function normalizeBloggerEntries(source, json) {
         ringkasan: truncate(plainText, 260),
         gambarUrl,
         penulisNama,
-        channelKey: String(source.id || '').trim(),
-        channelLabel: String(source.label || feedTitle).trim(),
+        channelKey,
+        channelLabel,
         bloggerPostId: postIdMatch?.[1] || '',
         bloggerPostUrl: altLink,
         rssBlogId: blogIdMatch?.[1] || '',
         rssPostId: postIdMatch?.[1] || '',
         rssSourceUrl: sanitizeHttpUrl(source.url),
         rssFeedTitle: feedTitle,
-        rssEntryKey: `${source.id || 'rss'}:${postIdMatch?.[1] || altLink || rawId}`,
+        rssEntryKey: `${channelKey || 'rss'}:${postIdMatch?.[1] || altLink || rawId}`,
         createdAt: published,
         updatedAt: updated,
         labels,
