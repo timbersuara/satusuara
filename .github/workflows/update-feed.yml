@@ -6,7 +6,7 @@ name: Update Public Feed Snapshot
 
 on:
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: '0 */3 * * *'
   workflow_dispatch:
     inputs:
       reason:
