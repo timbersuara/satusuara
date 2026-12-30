@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T21:30:49.418Z",
+  "updatedAt": "2026-12-30T00:37:23.809Z",
   "webVersion": "1.6.0",
   "apkVersion": "1.6.0",
   "apkVersionCode": 160,
@@ -12,6 +12,6 @@
     "Unduhan Android APK v1.6.0 langsung dari tautan resmi img.bersuara.my.id.",
     "Sistem kontrol alur salin berurutan step-by-step, penguncian tombol selesai, dan sinkronisasi editor Blogger native."
   ],
-  "snapshotRevision": "20261229213049",
+  "snapshotRevision": "20261230003723",
   "source": "github-meta"
 }
