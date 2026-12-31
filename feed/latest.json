@@ -1,35 +1,9 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T15:36:38.034Z",
+  "updatedAt": "2026-12-31T15:37:07.088Z",
   "source": "github-pages-snapshot",
   "totalItems": 150,
   "items": [
-    {
-      "id": "tag:blogger.com,1999:blog-6866216086829225769.post-4546742957757045849",
-      "judul": "Refleksi Akhir Tahun 2026: PKN Gugat Keterbukaan Informasi di Era Presiden Prabowo",
-      "kategori": "Berita Utama",
-      "ringkasan": "RAKYAT BERSUARA — Jakarta Kantor Redaksi Pusat Menjelang pergantian tahun 2026, di tengah masyarakat yang bersiap menyambut detik-detik pergantian waktu, para aktivis keterbukaan informasi dari Perkumpulan Pemantau Keuangan Negara (PKN) menyampaikan kegelisah…",
-      "gambarUrl": "https://i.ibb.co.com/BHG1Mr2f/1000511314.webp",
-      "penulisNama": "JKG",
-      "channelKey": "parlemen",
-      "channelLabel": "Parlemen Bersuara",
-      "bloggerPostId": "4546742957757045849",
-      "bloggerPostUrl": "https://parlemen.bersuara.co.id/2026/12/refleksi-akhir-tahun-2026-pkn-gugat.html",
-      "rssBlogId": "6866216086829225769",
-      "rssPostId": "4546742957757045849",
-      "rssSourceUrl": "https://parlemen.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
-      "rssFeedTitle": "Parlemen Bersuara",
-      "rssEntryKey": "parlemen:4546742957757045849",
-      "createdAt": "2026-12-31T07:28:32.334-08:00",
-      "updatedAt": "2026-12-31T07:28:32.334-08:00",
-      "labels": [
-        "Berita Utama",
-        "Informasi",
-        "Parlemen",
-        "PKN",
-        "Rakyat Bersuara"
-      ]
-    },
     {
       "id": "tag:blogger.com,1999:blog-4990995694501998534.post-8569478262570321408",
       "judul": "Refleksi Akhir Tahun 2026: PKN Gugat Keterbukaan Informasi di Era Presiden Prabowo",
@@ -3749,6 +3723,31 @@
         "Jatim",
         "Nasional",
         "Pengadilan"
+      ]
+    },
+    {
+      "id": "tag:blogger.com,1999:blog-3422450826940034445.post-4219391456158435732",
+      "judul": "Prof DR Sutan Nasomal Menilai OPM Papua Menantang Semua Suku Seluruh Nusantara Indonesia. Presiden RI Harus Tegas",
+      "kategori": "Berita Utama",
+      "ringkasan": "Jakarta Ibukota, Berbagai pihak yang mengatasi permasalahan di tanah Papua belum sepenuhnya menunjukkan titik terang sebagaimana yang diharapkan baik itu perjanjian damai antar pihak yang memproklamirkan dirinya kelompoknya OPM dengan pemerintah daerah maupun…",
+      "gambarUrl": "https://blogger.googleusercontent.com/img/a/AVvXsEhIcyyROQCjIK4gCqLHWDYlOGOVRXMTlGvPYnGvccNDJNTfFaV3q9BAHCl1ejbcmjYJBmefNFa2Jq2uELLRDvDvkPcKBj-s2Brism_bel9E_kIu3WGLgT08_NCn2xJdbrQJrEjswwqKGuSF-gKyhlG4NmTC1ch70MdeLyccbPG8Tq1cLuguR25AUyQFrpw8=s72-c",
+      "penulisNama": "JKG",
+      "channelKey": "jabar",
+      "channelLabel": "Jabar Bersuara",
+      "bloggerPostId": "4219391456158435732",
+      "bloggerPostUrl": "https://jabar.bersuara.co.id/2026/12/prof-dr-sutan-nasomal-menilai-opm-papua.html",
+      "rssBlogId": "3422450826940034445",
+      "rssPostId": "4219391456158435732",
+      "rssSourceUrl": "https://jabar.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
+      "rssFeedTitle": "Jabar Bersuara",
+      "rssEntryKey": "jabar:4219391456158435732",
+      "createdAt": "2026-12-17T09:11:17.369+07:00",
+      "updatedAt": "2026-12-17T09:11:29.112+07:00",
+      "labels": [
+        "Berita Utama",
+        "Hukum",
+        "Nasional",
+        "Politik"
       ]
     }
   ]
