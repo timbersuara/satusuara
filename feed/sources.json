@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T15:37:55.334Z",
+  "updatedAt": "2026-12-31T15:38:21.603Z",
   "updatedBy": "Bersuara",
   "source": "github-static-sources",
   "totalSources": 20,
@@ -110,14 +110,6 @@
       "updatedAt": "2026-12-16T10:38:56.682+00:00"
     },
     {
-      "id": "rss-nusantara",
-      "label": "Nusantara Bersuara",
-      "url": "https://nusantara.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
-      "isActive": true,
-      "createdAt": "2026-12-31T15:37:52.995Z",
-      "updatedAt": "2026-12-31T15:37:52.995Z"
-    },
-    {
       "id": "Olahraga",
       "label": "Olahraga Bersuara",
       "url": "https://olahraga.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
@@ -140,6 +132,14 @@
       "isActive": true,
       "createdAt": "2026-12-16T10:46:58.103+00:00",
       "updatedAt": "2026-12-16T10:46:58.103+00:00"
+    },
+    {
+      "id": "rss-sejagad",
+      "label": "Sejagat Bersuara",
+      "url": "https://sejagad.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
+      "isActive": true,
+      "createdAt": "2026-12-31T15:38:19.418Z",
+      "updatedAt": "2026-12-31T15:38:19.418Z"
     },
     {
       "id": "Sumbar",
