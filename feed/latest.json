@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T15:40:01.222Z",
+  "updatedAt": "2026-12-31T15:40:12.483Z",
   "source": "github-pages-snapshot",
   "totalItems": 150,
   "items": [
@@ -31,29 +31,29 @@
       ]
     },
     {
-      "id": "tag:blogger.com,1999:blog-4223693162536896264.post-6943228161019771672",
+      "id": "tag:blogger.com,1999:blog-7910514975223805243.post-7555020590068679631",
       "judul": "Refleksi Akhir Tahun 2026: PKN Gugat Keterbukaan Informasi di Era Presiden Prabowo",
       "kategori": "Berita Utama",
       "ringkasan": "RAKYAT BERSUARA — Jakarta Kantor Redaksi Pusat Menjelang pergantian tahun 2026, di tengah masyarakat yang bersiap menyambut detik-detik pergantian waktu, para aktivis keterbukaan informasi dari Perkumpulan Pemantau Keuangan Negara (PKN) menyampaikan kegelisah…",
       "gambarUrl": "https://i.ibb.co.com/BHG1Mr2f/1000511314.webp",
       "penulisNama": "JKG",
-      "channelKey": "kritikus",
-      "channelLabel": "Kritikus Bersuara",
-      "bloggerPostId": "6943228161019771672",
-      "bloggerPostUrl": "https://kritikus.bersuara.co.id/2026/12/refleksi-akhir-tahun-2026-pkn-gugat.html",
-      "rssBlogId": "4223693162536896264",
-      "rssPostId": "6943228161019771672",
-      "rssSourceUrl": "https://kritikus.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
-      "rssFeedTitle": "Kritikus Bersuara",
-      "rssEntryKey": "kritikus:6943228161019771672",
-      "createdAt": "2026-12-31T07:27:02.653-08:00",
-      "updatedAt": "2026-12-31T07:27:02.653-08:00",
+      "channelKey": "update",
+      "channelLabel": "Update Bersuara",
+      "bloggerPostId": "7555020590068679631",
+      "bloggerPostUrl": "https://update.bersuara.co.id/2026/12/refleksi-akhir-tahun-2026-pkn-gugat.html",
+      "rssBlogId": "7910514975223805243",
+      "rssPostId": "7555020590068679631",
+      "rssSourceUrl": "https://update.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
+      "rssFeedTitle": "Update Bersuara",
+      "rssEntryKey": "update:7555020590068679631",
+      "createdAt": "2026-12-31T07:31:17.727-08:00",
+      "updatedAt": "2026-12-31T07:31:17.727-08:00",
       "labels": [
         "Berita Utama",
         "Informasi",
-        "Kritikus",
         "PKN",
-        "Rakyat Bersuara"
+        "Rakyat Bersuara",
+        "Update"
       ]
     },
     {
@@ -2310,7 +2310,6 @@
       "judul": "Musyawarah DaMusyawarah Daerah XI (MUSDA XI) Partai Golongan Karya Kota Palembang Tahun 2026eraMusyawarah Daerah XI (MUSDA XI) Partai Golongan Karya Kota Palembang Tahun 2026h XI (MUSDA XI) Partai Golongan Karya Kota Palembang Tahun 2026",
       "kategori": "Berita Utama",
       "ringkasan": "PROVINSI SUMATERA SELATAN — BERSUARA.CO.ID Palembang,-langsung memasang target besar setelah terpilih secara aklamasi sebagai Ketua DPD Partai Golkar Kota Palembang dalam Musyawarah Daerah (Musda) XI,menargetkan Golkar mampu meningkatkan perolehan kursi DPRD…",
-      "gambarUrl": "https://i.ibb.<figure style=",
       "penulisNama": "JKG",
       "channelKey": "www",
       "channelLabel": "Bersuara.co.id (Utama)",
