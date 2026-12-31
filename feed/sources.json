@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T15:37:07.088Z",
+  "updatedAt": "2026-12-31T15:37:33.938Z",
   "updatedBy": "Bersuara",
   "source": "github-static-sources",
   "totalSources": 20,
@@ -36,6 +36,14 @@
       "isActive": true,
       "createdAt": "2026-12-16T10:39:50.651+00:00",
       "updatedAt": "2026-12-16T10:39:50.651+00:00"
+    },
+    {
+      "id": "rss-global",
+      "label": "Global Bersuara",
+      "url": "https://global.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
+      "isActive": true,
+      "createdAt": "2026-12-31T15:37:31.693Z",
+      "updatedAt": "2026-12-31T15:37:31.693Z"
     },
     {
       "id": "Indonesia",
@@ -148,14 +156,6 @@
       "isActive": true,
       "createdAt": "2026-12-16T16:48:20.568+00:00",
       "updatedAt": "2026-12-16T16:48:20.568+00:00"
-    },
-    {
-      "id": "rss-tipikor",
-      "label": "Tipikor Bersuara",
-      "url": "https://tipikor.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
-      "isActive": true,
-      "createdAt": "2026-12-31T15:37:04.739Z",
-      "updatedAt": "2026-12-31T15:37:04.739Z"
     },
     {
       "id": "Update 24 Jam",
