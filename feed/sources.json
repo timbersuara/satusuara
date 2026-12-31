@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T15:40:12.483Z",
+  "updatedAt": "2026-12-31T15:42:42.818Z",
   "updatedBy": "Bersuara",
   "source": "github-static-sources",
-  "totalSources": 20,
+  "totalSources": 21,
   "sources": [
     {
       "id": "Aceh",
@@ -20,6 +20,14 @@
       "isActive": true,
       "createdAt": "2026-12-16T10:29:29.87042+00:00",
       "updatedAt": "2026-12-16T10:48:18.218+00:00"
+    },
+    {
+      "id": "rss-bocoran",
+      "label": "Bocoran Bersuara",
+      "url": "https://bocoran.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
+      "isActive": true,
+      "createdAt": "2026-12-31T15:42:40.672Z",
+      "updatedAt": "2026-12-31T15:42:40.672Z"
     },
     {
       "id": "Bola",
