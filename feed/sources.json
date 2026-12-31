@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T15:42:42.818Z",
+  "updatedAt": "2026-12-31T15:43:07.325Z",
   "updatedBy": "Bersuara",
   "source": "github-static-sources",
   "totalSources": 21,
@@ -20,14 +20,6 @@
       "isActive": true,
       "createdAt": "2026-12-16T10:29:29.87042+00:00",
       "updatedAt": "2026-12-16T10:48:18.218+00:00"
-    },
-    {
-      "id": "rss-bocoran",
-      "label": "Bocoran Bersuara",
-      "url": "https://bocoran.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
-      "isActive": true,
-      "createdAt": "2026-12-31T15:42:40.672Z",
-      "updatedAt": "2026-12-31T15:42:40.672Z"
     },
     {
       "id": "Bola",
@@ -52,6 +44,14 @@
       "isActive": true,
       "createdAt": "2026-12-16T10:40:18.212+00:00",
       "updatedAt": "2026-12-16T10:48:02.676+00:00"
+    },
+    {
+      "id": "rss-investigasi",
+      "label": "Investigasi Bersuara",
+      "url": "https://investigasi.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
+      "isActive": true,
+      "createdAt": "2026-12-31T15:43:04.998Z",
+      "updatedAt": "2026-12-31T15:43:04.998Z"
     },
     {
       "id": "Jabar",
