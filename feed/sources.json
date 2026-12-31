@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T15:38:53.137Z",
+  "updatedAt": "2026-12-31T15:39:21.091Z",
   "updatedBy": "Bersuara",
   "source": "github-static-sources",
   "totalSources": 20,
@@ -102,6 +102,14 @@
       "updatedAt": "2026-12-17T19:32:52.432+00:00"
     },
     {
+      "id": "rss-kritikus",
+      "label": "Kritikus Bersuara",
+      "url": "https://kritikus.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
+      "isActive": true,
+      "createdAt": "2026-12-31T15:39:19.082Z",
+      "updatedAt": "2026-12-31T15:39:19.082Z"
+    },
+    {
       "id": "Liputan Khusus",
       "label": "Liputan Khusus",
       "url": "https://liputankhusus.id/feeds/posts/default?alt=json&max-results=20",
@@ -116,14 +124,6 @@
       "isActive": true,
       "createdAt": "2026-12-17T19:31:49.958+00:00",
       "updatedAt": "2026-12-17T19:31:49.958+00:00"
-    },
-    {
-      "id": "rss-pewarta",
-      "label": "Pewarta Bersuara",
-      "url": "https://pewarta.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
-      "isActive": true,
-      "createdAt": "2026-12-31T15:38:51.142Z",
-      "updatedAt": "2026-12-31T15:38:51.142Z"
     },
     {
       "id": "Polri",
