@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T15:38:21.603Z",
+  "updatedAt": "2026-12-31T15:38:53.137Z",
   "updatedBy": "Bersuara",
   "source": "github-static-sources",
   "totalSources": 20,
@@ -118,6 +118,14 @@
       "updatedAt": "2026-12-17T19:31:49.958+00:00"
     },
     {
+      "id": "rss-pewarta",
+      "label": "Pewarta Bersuara",
+      "url": "https://pewarta.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
+      "isActive": true,
+      "createdAt": "2026-12-31T15:38:51.142Z",
+      "updatedAt": "2026-12-31T15:38:51.142Z"
+    },
+    {
       "id": "Polri",
       "label": "Polri Bersuara",
       "url": "https://polri.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
@@ -132,14 +140,6 @@
       "isActive": true,
       "createdAt": "2026-12-16T10:46:58.103+00:00",
       "updatedAt": "2026-12-16T10:46:58.103+00:00"
-    },
-    {
-      "id": "rss-sejagad",
-      "label": "Sejagat Bersuara",
-      "url": "https://sejagad.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
-      "isActive": true,
-      "createdAt": "2026-12-31T15:38:19.418Z",
-      "updatedAt": "2026-12-31T15:38:19.418Z"
     },
     {
       "id": "Sumbar",
