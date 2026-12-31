@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T15:39:21.091Z",
+  "updatedAt": "2026-12-31T15:40:12.483Z",
   "updatedBy": "Bersuara",
   "source": "github-static-sources",
   "totalSources": 20,
@@ -102,14 +102,6 @@
       "updatedAt": "2026-12-17T19:32:52.432+00:00"
     },
     {
-      "id": "rss-kritikus",
-      "label": "Kritikus Bersuara",
-      "url": "https://kritikus.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
-      "isActive": true,
-      "createdAt": "2026-12-31T15:39:19.082Z",
-      "updatedAt": "2026-12-31T15:39:19.082Z"
-    },
-    {
       "id": "Liputan Khusus",
       "label": "Liputan Khusus",
       "url": "https://liputankhusus.id/feeds/posts/default?alt=json&max-results=20",
@@ -164,6 +156,14 @@
       "isActive": true,
       "createdAt": "2026-12-16T10:41:13.611+00:00",
       "updatedAt": "2026-12-16T10:41:13.611+00:00"
+    },
+    {
+      "id": "rss-update",
+      "label": "Update Bersuara",
+      "url": "https://update.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
+      "isActive": true,
+      "createdAt": "2026-12-31T15:40:10.295Z",
+      "updatedAt": "2026-12-31T15:40:10.295Z"
     }
   ]
 }
