@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T15:36:38.034Z",
+  "updatedAt": "2026-12-31T15:37:07.088Z",
   "updatedBy": "Bersuara",
   "source": "github-static-sources",
   "totalSources": 20,
@@ -118,14 +118,6 @@
       "updatedAt": "2026-12-17T19:31:49.958+00:00"
     },
     {
-      "id": "rss-parlemen",
-      "label": "Parlemen Bersuara",
-      "url": "https://parlemen.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
-      "isActive": true,
-      "createdAt": "2026-12-31T15:36:36.018Z",
-      "updatedAt": "2026-12-31T15:36:36.018Z"
-    },
-    {
       "id": "Polri",
       "label": "Polri Bersuara",
       "url": "https://polri.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
@@ -156,6 +148,14 @@
       "isActive": true,
       "createdAt": "2026-12-16T16:48:20.568+00:00",
       "updatedAt": "2026-12-16T16:48:20.568+00:00"
+    },
+    {
+      "id": "rss-tipikor",
+      "label": "Tipikor Bersuara",
+      "url": "https://tipikor.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
+      "isActive": true,
+      "createdAt": "2026-12-31T15:37:04.739Z",
+      "updatedAt": "2026-12-31T15:37:04.739Z"
     },
     {
       "id": "Update 24 Jam",
