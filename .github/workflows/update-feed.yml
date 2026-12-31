@@ -6,7 +6,8 @@ name: Update Public Feed Snapshot
 
 on:
   schedule:
-    - cron: '0 */3 * * *'
+    # 1x sehari (00:00 UTC / 07:00 WIB) agar tidak memicu deploy berulang
+    - cron: '0 0 * * *'
   workflow_dispatch:
     inputs:
       reason:
