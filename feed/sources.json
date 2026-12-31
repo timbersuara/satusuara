@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T15:43:07.325Z",
+  "updatedAt": "2026-12-31T15:43:45.219Z",
   "updatedBy": "Bersuara",
   "source": "github-static-sources",
   "totalSources": 21,
@@ -44,14 +44,6 @@
       "isActive": true,
       "createdAt": "2026-12-16T10:40:18.212+00:00",
       "updatedAt": "2026-12-16T10:48:02.676+00:00"
-    },
-    {
-      "id": "rss-investigasi",
-      "label": "Investigasi Bersuara",
-      "url": "https://investigasi.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
-      "isActive": true,
-      "createdAt": "2026-12-31T15:43:04.998Z",
-      "updatedAt": "2026-12-31T15:43:04.998Z"
     },
     {
       "id": "Jabar",
@@ -156,6 +148,14 @@
       "isActive": true,
       "createdAt": "2026-12-16T16:48:20.568+00:00",
       "updatedAt": "2026-12-16T16:48:20.568+00:00"
+    },
+    {
+      "id": "rss-tkp",
+      "label": "Tkp Bersuara",
+      "url": "https://tkp.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
+      "isActive": true,
+      "createdAt": "2026-12-31T15:43:42.990Z",
+      "updatedAt": "2026-12-31T15:43:42.990Z"
     },
     {
       "id": "Update 24 Jam",
