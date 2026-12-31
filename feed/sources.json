@@ -1,8 +1,9 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-20T16:46:00.000Z",
+  "updatedAt": "2026-12-31T15:36:38.034Z",
+  "updatedBy": "Bersuara",
   "source": "github-static-sources",
-  "totalSources": 19,
+  "totalSources": 20,
   "sources": [
     {
       "id": "Aceh",
@@ -115,6 +116,14 @@
       "isActive": true,
       "createdAt": "2026-12-17T19:31:49.958+00:00",
       "updatedAt": "2026-12-17T19:31:49.958+00:00"
+    },
+    {
+      "id": "rss-parlemen",
+      "label": "Parlemen Bersuara",
+      "url": "https://parlemen.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
+      "isActive": true,
+      "createdAt": "2026-12-31T15:36:36.018Z",
+      "updatedAt": "2026-12-31T15:36:36.018Z"
     },
     {
       "id": "Polri",
