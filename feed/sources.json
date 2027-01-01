@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T17:30:11.942Z",
+  "updatedAt": "2027-01-01T17:30:38.928Z",
   "updatedBy": "Bersuara",
   "source": "github-static-sources",
-  "totalSources": 77,
+  "totalSources": 78,
   "sources": [
     {
       "id": "Aceh",
@@ -124,6 +124,14 @@
       "isActive": true,
       "createdAt": "2027-01-01T16:48:13.607Z",
       "updatedAt": "2027-01-01T16:48:13.607Z"
+    },
+    {
+      "id": "rss-globalbersuara",
+      "label": "Global Bersuara",
+      "url": "https://globalbersuara.blogspot.com/feeds/posts/default?alt=json",
+      "isActive": false,
+      "createdAt": "2027-01-01T10:06:18.350Z",
+      "updatedAt": "2027-01-01T17:04:37.816Z"
     },
     {
       "id": "rss-gorontalo",
@@ -281,9 +289,9 @@
       "id": "rss-kepribersuara",
       "label": "Kepri Bersuara",
       "url": "https://kepribersuara.blogspot.com/feeds/posts/default?alt=json",
-      "isActive": true,
+      "isActive": false,
       "createdAt": "2027-01-01T10:06:18.350Z",
-      "updatedAt": "2027-01-01T10:06:18.350Z"
+      "updatedAt": "2027-01-01T17:30:37.008Z"
     },
     {
       "id": "rss-kesehatan",
