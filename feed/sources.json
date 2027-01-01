@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T16:50:31.960Z",
+  "updatedAt": "2027-01-01T16:51:40.524Z",
   "updatedBy": "Bersuara",
   "source": "github-static-sources",
-  "totalSources": 95,
+  "totalSources": 90,
   "sources": [
     {
       "id": "Aceh",
@@ -75,7 +75,7 @@
       "url": "https://www.bersuara.my.id/feeds/posts/default?alt=json",
       "isActive": false,
       "createdAt": "2027-01-01T10:06:18.350Z",
-      "updatedAt": "2027-01-01T16:50:29.698Z"
+      "updatedAt": "2027-01-01T16:49:28.582Z"
     },
     {
       "id": "rss-bersuara-pusat",
@@ -92,14 +92,6 @@
       "isActive": true,
       "createdAt": "2026-12-16T10:29:29.87042+00:00",
       "updatedAt": "2026-12-16T10:48:18.218+00:00"
-    },
-    {
-      "id": "rss-bocoran",
-      "label": "Bocoran Bersuara",
-      "url": "https://bocoran.bersuara.co.id/feeds/posts/default?alt=json",
-      "isActive": true,
-      "createdAt": "2027-01-01T16:48:13.607Z",
-      "updatedAt": "2027-01-01T16:48:13.607Z"
     },
     {
       "id": "rss-bocoranbersuara",
@@ -158,20 +150,12 @@
       "updatedAt": "2027-01-01T10:06:18.350Z"
     },
     {
-      "id": "rss-global",
+      "id": "rss-globalbersuara",
       "label": "Global Bersuara",
       "url": "https://global.bersuara.co.id/feeds/posts/default?alt=json",
       "isActive": true,
-      "createdAt": "2027-01-01T16:48:13.607Z",
-      "updatedAt": "2027-01-01T16:48:13.607Z"
-    },
-    {
-      "id": "rss-globalbersuara",
-      "label": "Global Bersuara",
-      "url": "https://globalbersuara.blogspot.com/feeds/posts/default?alt=json",
-      "isActive": true,
       "createdAt": "2027-01-01T10:06:18.350Z",
-      "updatedAt": "2027-01-01T10:06:18.350Z"
+      "updatedAt": "2027-01-01T16:51:28.149Z"
     },
     {
       "id": "rss-gorontalo",
@@ -398,14 +382,6 @@
       "updatedAt": "2027-01-01T10:06:18.350Z"
     },
     {
-      "id": "rss-lensa",
-      "label": "Lensa Bersuara",
-      "url": "https://lensa.bersuara.co.id/feeds/posts/default?alt=json",
-      "isActive": true,
-      "createdAt": "2027-01-01T16:48:13.607Z",
-      "updatedAt": "2027-01-01T16:48:13.607Z"
-    },
-    {
       "id": "rss-liputan",
       "label": "Liputan Bersuara",
       "url": "https://liputan.bersuara.co.id/feeds/posts/default?alt=json",
@@ -454,14 +430,6 @@
       "updatedAt": "2027-01-01T10:06:18.350Z"
     },
     {
-      "id": "rss-narasi",
-      "label": "Narasi Bersuara",
-      "url": "https://narasi.bersuara.co.id/feeds/posts/default?alt=json",
-      "isActive": true,
-      "createdAt": "2027-01-01T16:48:13.607Z",
-      "updatedAt": "2027-01-01T16:48:13.607Z"
-    },
-    {
       "id": "rss-ntb",
       "label": "NTB Bersuara",
       "url": "https://ntb.bersuara.co.id/feeds/posts/default?alt=json",
@@ -476,14 +444,6 @@
       "isActive": true,
       "createdAt": "2027-01-01T10:06:18.350Z",
       "updatedAt": "2027-01-01T10:06:18.350Z"
-    },
-    {
-      "id": "rss-nusantara",
-      "label": "Nusantara Bersuara",
-      "url": "https://nusantara.bersuara.co.id/feeds/posts/default?alt=json",
-      "isActive": true,
-      "createdAt": "2027-01-01T16:48:13.607Z",
-      "updatedAt": "2027-01-01T16:48:13.607Z"
     },
     {
       "id": "rss-nusantara-bersuara",
