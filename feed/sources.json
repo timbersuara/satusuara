@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T17:18:25.481Z",
+  "updatedAt": "2027-01-01T17:18:38.706Z",
   "updatedBy": "Bersuara",
   "source": "github-static-sources",
   "totalSources": 93,
@@ -129,9 +129,9 @@
       "id": "rss-desa",
       "label": "Desa Bersuara",
       "url": "https://desa.bersuara.co.id/feeds/posts/default?alt=json",
-      "isActive": false,
+      "isActive": true,
       "createdAt": "2027-01-01T10:06:18.350Z",
-      "updatedAt": "2027-01-01T17:18:23.588Z"
+      "updatedAt": "2027-01-01T10:06:18.350Z"
     },
     {
       "id": "rss-diy",
@@ -185,9 +185,9 @@
       "id": "rss-indonesia",
       "label": "Indonesia Bersuara",
       "url": "https://indonesia.bersuara.co.id/feeds/posts/default?alt=json",
-      "isActive": true,
+      "isActive": false,
       "createdAt": "2027-01-01T10:06:18.350Z",
-      "updatedAt": "2027-01-01T10:06:18.350Z"
+      "updatedAt": "2027-01-01T17:18:36.752Z"
     },
     {
       "id": "rss-investigasi",
