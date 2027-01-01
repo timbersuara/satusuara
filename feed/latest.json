@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T16:59:06.850Z",
+  "updatedAt": "2027-01-01T16:59:30.804Z",
   "source": "github-pages-snapshot",
   "totalItems": 150,
   "items": [
@@ -2714,24 +2714,6 @@
       ]
     },
     {
-      "id": "tag:blogger.com,1999:blog-3313689769568339171.post-3350418987532530374",
-      "judul": "test",
-      "kategori": "Berita Terkini",
-      "ringkasan": "test",
-      "penulisNama": "Bersuara.co.id",
-      "channelKey": "santriai",
-      "channelLabel": "Santri AI",
-      "bloggerPostId": "3350418987532530374",
-      "bloggerPostUrl": "https://santriai.bersuara.co.id/2026/12/test.html",
-      "rssBlogId": "3313689769568339171",
-      "rssPostId": "3350418987532530374",
-      "rssSourceUrl": "https://santriai.bersuara.co.id/feeds/posts/default?alt=json",
-      "rssFeedTitle": "Santri AI",
-      "rssEntryKey": "santriai:3350418987532530374",
-      "createdAt": "2026-12-24T17:41:42.069+07:00",
-      "updatedAt": "2026-12-24T17:41:42.069+07:00"
-    },
-    {
       "id": "tag:blogger.com,1999:blog-6510845122032023289.post-8369653998042547818",
       "judul": "Pilkades Banyuurip Adem Ayem! Camat Sumarjana Siapkan Jurus Karantina Panitia, HP Dilarang Masuk Demi Jaga Soal Seleksi Tetap Steril",
       "kategori": "Berita",
@@ -3808,6 +3790,32 @@
         "Jawa Timur",
         "Politik & Pemerintahan",
         "Tulungagung Kota Batu Jawa Timur"
+      ]
+    },
+    {
+      "id": "tag:blogger.com,1999:blog-3013595120803568767.post-1212607054494414605",
+      "judul": "EGGI SUDJANA SENTIL UMAT ISLAM: HATI NURANI TAK BISA DIBOHONGI, IBADAH TERASA HAMBAR AKIBAT MAKSIAT!",
+      "kategori": "Berita Utama",
+      "ringkasan": "BOGOR – Prof. Dr. Eggi Sudjana, SH., M.Si., aktivis senior, Panglima Hukum sekaligus tokoh nasional, kembali menyampaikan pesan keagamaan melalui rilis Mutiara Hikmah edisi Selasa, 22 Desember 2026. Kali ini, Brother Eggi Sudjana mengangkat tema tentang rahas…",
+      "gambarUrl": "https://blogger.googleusercontent.com/img/a/AVvXsEiGKgOc4bl0H377QxEjWMrkJ0KyiQ2qCY_WVVF5nO_EABNkRjH8QGXZAAn98Id67vC8HZk5gSQH358bmDTY1WdbpI8ghcRd_ArnJtPeEIFlNM29b7EEaSGQpxn5ldCeuvir1FOXPYuq60OMB-Yc-KemF_45tzHfRe9TH7zOfYiFte-nAhBO92VmPpFn0K3n=s72-c",
+      "penulisNama": "JKG",
+      "channelKey": "indonesia",
+      "channelLabel": "Indonesia Bersuara",
+      "bloggerPostId": "1212607054494414605",
+      "bloggerPostUrl": "https://indonesia.bersuara.co.id/2026/12/eggi-sudjana-sentil-umat-islam-hati.html",
+      "rssBlogId": "3013595120803568767",
+      "rssPostId": "1212607054494414605",
+      "rssSourceUrl": "https://indonesia.bersuara.co.id/feeds/posts/default?alt=json&max-results=20",
+      "rssFeedTitle": "Indonesia Bersuara",
+      "rssEntryKey": "indonesia:1212607054494414605",
+      "createdAt": "2026-12-22T16:33:23.014+07:00",
+      "updatedAt": "2026-12-22T16:33:41.706+07:00",
+      "labels": [
+        "Berita Utama",
+        "Hukum",
+        "Mahasiswa",
+        "Nasional",
+        "Religi"
       ]
     }
   ]
