@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T16:53:11.744Z",
+  "updatedAt": "2027-01-01T16:55:23.854Z",
   "updatedBy": "Bersuara",
   "source": "github-static-sources",
   "totalSources": 95,
@@ -169,9 +169,9 @@
       "id": "rss-globalbersuara",
       "label": "Global Bersuara",
       "url": "https://globalbersuara.blogspot.com/feeds/posts/default?alt=json",
-      "isActive": true,
+      "isActive": false,
       "createdAt": "2027-01-01T10:06:18.350Z",
-      "updatedAt": "2027-01-01T10:06:18.350Z"
+      "updatedAt": "2027-01-01T16:55:21.554Z"
     },
     {
       "id": "rss-gorontalo",
