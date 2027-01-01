@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T17:15:02.467Z",
+  "updatedAt": "2027-01-01T17:15:49.421Z",
   "updatedBy": "Bersuara",
   "source": "github-static-sources",
   "totalSources": 94,
@@ -12,6 +12,14 @@
       "isActive": true,
       "createdAt": "2026-12-16T10:35:53.13+00:00",
       "updatedAt": "2026-12-16T10:35:53.13+00:00"
+    },
+    {
+      "id": "rss-aceh",
+      "label": "Aceh Bersuara",
+      "url": "https://aceh.bersuara.co.id/feeds/posts/default?alt=json",
+      "isActive": true,
+      "createdAt": "2027-01-01T10:06:18.350Z",
+      "updatedAt": "2027-01-01T10:06:18.350Z"
     },
     {
       "id": "rss-advokat",
@@ -68,14 +76,6 @@
       "isActive": false,
       "createdAt": "2027-01-01T10:06:18.350Z",
       "updatedAt": "2027-01-01T16:50:29.698Z"
-    },
-    {
-      "id": "rss-bersuara-pusat",
-      "label": "Bersuara.co.id",
-      "url": "https://www.bersuara.co.id/feeds/posts/default?alt=json",
-      "isActive": true,
-      "createdAt": "2027-01-01T10:06:18.350Z",
-      "updatedAt": "2027-01-01T10:06:18.350Z"
     },
     {
       "id": "Utama",
