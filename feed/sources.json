@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T16:52:08.094Z",
+  "updatedAt": "2027-01-01T16:52:30.483Z",
   "updatedBy": "Bersuara",
   "source": "github-static-sources",
   "totalSources": 95,
@@ -105,9 +105,9 @@
       "id": "rss-bocoranbersuara",
       "label": "Bocoran Bersuara",
       "url": "https://bocoranbersuara.blogspot.com/feeds/posts/default?alt=json",
-      "isActive": false,
+      "isActive": true,
       "createdAt": "2027-01-01T10:06:18.350Z",
-      "updatedAt": "2027-01-01T16:52:05.853Z"
+      "updatedAt": "2027-01-01T10:06:18.350Z"
     },
     {
       "id": "Bola",
@@ -169,9 +169,9 @@
       "id": "rss-globalbersuara",
       "label": "Global Bersuara",
       "url": "https://globalbersuara.blogspot.com/feeds/posts/default?alt=json",
-      "isActive": true,
+      "isActive": false,
       "createdAt": "2027-01-01T10:06:18.350Z",
-      "updatedAt": "2027-01-01T10:06:18.350Z"
+      "updatedAt": "2027-01-01T16:52:28.196Z"
     },
     {
       "id": "rss-gorontalo",
