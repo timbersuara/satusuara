@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T17:31:00.820Z",
+  "updatedAt": "2027-01-01T17:33:07.611Z",
   "updatedBy": "Bersuara",
   "source": "github-static-sources",
-  "totalSources": 78,
+  "totalSources": 77,
   "sources": [
     {
       "id": "Aceh",
@@ -124,14 +124,6 @@
       "isActive": true,
       "createdAt": "2027-01-01T16:48:13.607Z",
       "updatedAt": "2027-01-01T16:48:13.607Z"
-    },
-    {
-      "id": "rss-globalbersuara",
-      "label": "Global Bersuara",
-      "url": "https://globalbersuara.blogspot.com/feeds/posts/default?alt=json",
-      "isActive": false,
-      "createdAt": "2027-01-01T10:06:18.350Z",
-      "updatedAt": "2027-01-01T17:04:37.816Z"
     },
     {
       "id": "rss-gorontalo",
