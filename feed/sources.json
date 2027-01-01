@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T17:34:06.686Z",
+  "updatedAt": "2027-01-01T17:34:41.533Z",
   "updatedBy": "Bersuara",
   "source": "github-static-sources",
   "totalSources": 77,
@@ -124,6 +124,14 @@
       "isActive": true,
       "createdAt": "2027-01-01T16:48:13.607Z",
       "updatedAt": "2027-01-01T16:48:13.607Z"
+    },
+    {
+      "id": "rss-globalbersuara",
+      "label": "Global Bersuara",
+      "url": "https://globalbersuara.blogspot.com/feeds/posts/default?alt=json",
+      "isActive": false,
+      "createdAt": "2027-01-01T10:06:18.350Z",
+      "updatedAt": "2027-01-01T17:04:37.816Z"
     },
     {
       "id": "rss-gorontalo",
@@ -396,14 +404,6 @@
       "isActive": true,
       "createdAt": "2027-01-01T16:48:13.607Z",
       "updatedAt": "2027-01-01T16:48:13.607Z"
-    },
-    {
-      "id": "rss-nusantara-bersuara",
-      "label": "Nusantara Bersuara",
-      "url": "https://nusantara-bersuara.blogspot.com/feeds/posts/default?alt=json",
-      "isActive": false,
-      "createdAt": "2027-01-01T10:06:18.350Z",
-      "updatedAt": "2027-01-01T17:30:58.901Z"
     },
     {
       "id": "Olahraga",
