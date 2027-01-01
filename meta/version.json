@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T15:40:01.225Z",
+  "updatedAt": "2027-01-01T00:56:35.803Z",
   "webVersion": "1.8.0",
   "apkVersion": "1.8.0",
   "apkVersionCode": 180,
@@ -12,6 +12,6 @@
     "Unduhan Android APK v1.8.0 langsung dari tautan resmi img.bersuara.my.id.",
     "Fitur FileProvider penanganan unduhan PDF ke folder Download, notifikasi lokasi berkas, dan pembuka PDF otomatis."
   ],
-  "snapshotRevision": "20261231154001",
+  "snapshotRevision": "20270101005635",
   "source": "github-meta"
 }
