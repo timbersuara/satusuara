@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T17:30:38.928Z",
+  "updatedAt": "2027-01-01T17:31:00.820Z",
   "updatedBy": "Bersuara",
   "source": "github-static-sources",
   "totalSources": 78,
@@ -289,9 +289,9 @@
       "id": "rss-kepribersuara",
       "label": "Kepri Bersuara",
       "url": "https://kepribersuara.blogspot.com/feeds/posts/default?alt=json",
-      "isActive": false,
+      "isActive": true,
       "createdAt": "2027-01-01T10:06:18.350Z",
-      "updatedAt": "2027-01-01T17:30:37.008Z"
+      "updatedAt": "2027-01-01T10:06:18.350Z"
     },
     {
       "id": "rss-kesehatan",
@@ -409,9 +409,9 @@
       "id": "rss-nusantara-bersuara",
       "label": "Nusantara Bersuara",
       "url": "https://nusantara-bersuara.blogspot.com/feeds/posts/default?alt=json",
-      "isActive": true,
+      "isActive": false,
       "createdAt": "2027-01-01T10:06:18.350Z",
-      "updatedAt": "2027-01-01T10:06:18.350Z"
+      "updatedAt": "2027-01-01T17:30:58.901Z"
     },
     {
       "id": "Olahraga",
